@@ -24,4 +24,12 @@ class MemberRepositoryTest {
 
         assertThat(member.id).isEqualTo(1)
     }
+
+    @Test
+    @DisplayName("findQById")
+    fun t2() {
+        val member = memberRepository.findQById(1).getOrThrow()
+
+        assertThat(member.id).isEqualTo(1)
+    }
 }
