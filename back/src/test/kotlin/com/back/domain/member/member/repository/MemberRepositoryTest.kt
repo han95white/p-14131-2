@@ -1,5 +1,6 @@
 package com.back.domain.member.member.repository
 
+import com.back.standard.extensions.getOrThrow
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
@@ -31,5 +32,21 @@ class MemberRepositoryTest {
         val member = memberRepository.findQById(1).getOrThrow()
 
         assertThat(member.id).isEqualTo(1)
+    }
+
+    @Test
+    @DisplayName("findByUsername")
+    fun t3() {
+        val member = memberRepository.findByUsername("admin").getOrThrow()
+
+        assertThat(member.username).isEqualTo("admin")
+    }
+
+    @Test
+    @DisplayName("findQByUsername")
+    fun t4() {
+        val member = memberRepository.findQByUsername("admin").getOrThrow()
+
+        assertThat(member.username).isEqualTo("admin")
     }
 }
